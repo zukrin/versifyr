@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.0.21] - 2026-12-24
+
+### Security
+- Bumped indirect dependency `github.com/gomarkdown/markdown` to `v0.0.0-20260724235538-61af6e1e6971` to fix a high-severity panic in `IsSafeURL` on short URLs (Dependabot alert #43).
+- Bumped `github.com/go-git/go-git/v5` to 5.19.2 (#27) to fix symlink-following in worktree operations and path escape through malicious reference names.
+- Upgraded other dependencies that had GitHub security alerts.
+
+### Fixed
+- Release workflow now uses a maintained action that handles existing releases.
+
+### Known issues
+- `github.com/disintegration/imaging` (transitive, through `go-term-markdown`) has a low-severity advisory for crafted TIFF files. No fixed version exists yet. Versifyr does not process TIFF input.
+
 ## [0.1.0] - 2026-03-31
 
 ### Added
